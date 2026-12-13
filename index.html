@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E0245E">
+<meta name="color-scheme" content="light">
+<title>보평중학교 1, 2학년 지필평가 유의사항과 OMR 카드 작성 요령</title>
+<meta name="description" content="보평중학교 1, 2학년 지필평가 날 지켜야 할 유의사항, 복장과 준비물, OMR 카드 작성 요령, 부정행위 처리 안내">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23fff'/%3E%3Crect x='4' y='4' width='56' height='56' rx='9' fill='none' stroke='%23E0245E' stroke-width='4'/%3E%3Cellipse cx='32' cy='22' rx='16' ry='9' fill='none' stroke='%23E0245E' stroke-width='3.5'/%3E%3Cellipse cx='32' cy='43' rx='16' ry='9' fill='%23000'/%3E%3C/svg%3E">
+<script>document.documentElement.className+=' js';</script>
+<style>
+:root{
+  --omr:#E0245E; --omr-d:#B0133F; --omr-t:#FDEBF1; --omr-l:#F2A9BF;
+  --ink:#1F1D29; --muted:#625C6E; --hl:#FFE14A; --desk:#F1E2E8;
+  --water:#D6EFF7; --wood:#F3DDBE;
+  --out:cubic-bezier(.16,1,.3,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --font:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,sans-serif;
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:62px}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+svg{display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+strong{font-weight:800}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+
+/* icons */
+svg.ic{width:40px;height:40px;flex:none;stroke:var(--ink);stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round;fill:none;overflow:visible}
+.k{fill:#000}.w{fill:#fff}.p{fill:var(--omr-t)}.r{fill:var(--omr)}.y{fill:var(--hl)}.b{fill:var(--water)}
+.g{fill:#D6D2DC}.wd{fill:var(--wood)}.s{fill:#A9C8FF}.m{fill:#4DBF99}.n{stroke:none}
+
+/* ---------- sheet (an OMR card) ---------- */
+.sheet{position:relative;max-width:640px;margin:0 auto;background:#fff;padding:0 0 8px 30px;overflow:clip}
+.sheet::before{content:"";position:absolute;left:9px;top:12px;bottom:12px;width:11px;
+  background:repeating-linear-gradient(to bottom,#000 0 6px,transparent 6px 21px)}
+@media (min-width:700px){
+  body{padding:36px 16px 56px}
+  .sheet{border-radius:6px;box-shadow:0 1px 2px rgba(120,20,60,.08),0 18px 44px -22px rgba(120,20,60,.45)}
+}
+
+/* ---------- hero ---------- */
+.hero{display:grid;gap:22px;padding:28px 20px 26px 12px;border-bottom:2px solid var(--omr)}
+.who{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--omr-d);font-size:15px}
+.badge{background:var(--omr);color:#fff;border-radius:4px;padding:0 8px;line-height:1.7;white-space:nowrap}
+.hero h1{margin-top:14px;font-size:clamp(38px,11vw,54px);line-height:1.12;font-weight:900;letter-spacing:-.035em}
+.hero h1 span{display:block;animation:rise .7s var(--out) both}
+.hero h1 span+span{animation-delay:.12s}
+.hero .sub{margin-top:14px;max-width:22em;color:var(--muted);font-size:16.5px;animation:fadein .6s .35s both}
+.idbox{justify-self:center;width:min(100%,250px)}
+.idf{width:100%;height:auto;overflow:visible}
+.idcap{display:grid;margin-top:10px;text-align:center;font-size:14px;line-height:1.5;color:var(--muted);animation:fadein .5s 5.5s both}
+.idcap b{color:var(--ink);font-weight:800}
+@media (min-width:560px){
+  .hero{grid-template-columns:1fr 228px;align-items:center;column-gap:18px;padding-top:38px;padding-bottom:34px}
+}
+
+/* hero choreography: ballpoint writes digits, then the 컴싸 marks the bubbles */
+.idf .hw{stroke-dasharray:1;stroke-dashoffset:0;animation:ink .36s ease-out both}
+.idf .hw1{animation-delay:.55s}.idf .hw2{animation-delay:1.13s}.idf .hw3{animation-delay:1.71s}
+.idf .hw4{animation-delay:2.29s}.idf .hw5{animation-delay:2.85s;animation-duration:.3s}
+.idf .im{animation:mark .26s ease-out both}
+.idf .im1{animation-delay:3.82s}.idf .im2{animation-delay:4.26s}.idf .im3{animation-delay:4.7s}
+.idf .im4{animation-delay:5.14s}.idf .im5{animation-delay:5.54s;animation-duration:.2s}
+.idf .pa{opacity:0;animation:penA 2.9s .3s linear both}
+.idf .pb{opacity:0;animation:penB 2.2s 3.6s linear both}
+@keyframes ink{from{stroke-dashoffset:1}}
+@keyframes mark{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes penA{
+  0%{transform:translate(260px,20px);opacity:0}
+  8%{transform:translate(28px,52px);opacity:1}
+  15%{transform:translate(32px,46px)}22%{transform:translate(30px,58px)}
+  28%{transform:translate(72px,48px)}35%{transform:translate(78px,54px)}42%{transform:translate(74px,58px)}
+  48%{transform:translate(114px,46px)}55%{transform:translate(122px,52px)}62%{transform:translate(116px,58px)}
+  68%{transform:translate(160px,48px)}75%{transform:translate(164px,52px)}82%{transform:translate(162px,58px)}
+  88%{transform:translate(210px,46px)}96%{transform:translate(204px,58px);opacity:1}
+  100%{transform:translate(260px,30px);opacity:0}}
+@keyframes penB{
+  0%{transform:translate(260px,120px);opacity:0}
+  10%{transform:translate(24px,99px);opacity:1}16%{transform:translate(36px,100px)}22%{transform:translate(30px,99px)}
+  30%{transform:translate(68px,76px)}36%{transform:translate(80px,77px)}42%{transform:translate(74px,76px)}
+  50%{transform:translate(112px,99px)}56%{transform:translate(124px,100px)}62%{transform:translate(118px,99px)}
+  70%{transform:translate(156px,145px)}76%{transform:translate(168px,146px)}82%{transform:translate(162px,145px)}
+  88%{transform:translate(200px,145px)}94%{transform:translate(212px,146px);opacity:1}
+  100%{transform:translate(260px,240px);opacity:0}}
+@keyframes rise{from{transform:translateY(.45em);opacity:0}}
+@keyframes fadein{from{opacity:0}}
+
+/* ---------- sticky nav ---------- */
+.nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);border-bottom:2px solid var(--omr);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.nav ul{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 10px 10px;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a{display:block;white-space:nowrap;padding:4px 12px;border:1.5px solid var(--omr-l);border-radius:99px;
+  color:var(--omr-d);font-size:14.5px;font-weight:800;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.nav a.cur{background:var(--omr);border-color:var(--omr);color:#fff}
+
+/* ---------- sections ---------- */
+.sec{padding:34px 20px 12px 12px}
+.sh{background:var(--omr);color:#fff;margin:0 -20px 18px -12px;padding:10px 20px 10px 14px}
+.sh.dark{background:var(--ink)}
+.sh h2{font-size:21px;line-height:1.35;font-weight:900;letter-spacing:-.02em}
+.lede{color:var(--muted);margin-bottom:14px}
+h3{font-size:18px;line-height:1.4;font-weight:900;letter-spacing:-.015em}
+.zt{margin-top:10px;color:var(--ink)}
+.card{border:1.5px solid var(--omr-l);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h3{margin-bottom:10px}
+.dl li{position:relative;padding-left:16px}
+.dl li+li{margin-top:6px}
+.dl li::before{content:"";position:absolute;left:2px;top:.78em;width:7px;height:2px;background:var(--omr)}
+em.warn{font-style:normal;font-weight:900;color:var(--omr-d);text-decoration:underline 2px;text-underline-offset:4px}
+
+/* ---------- bells ---------- */
+.bells{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}
+.bell{display:grid;justify-items:center;align-content:start;gap:2px;padding:12px 4px 10px;border:1.5px solid var(--omr-l);
+  border-radius:12px;background:#fff;text-align:center;transition:border-color .2s}
+.bell:hover{border-color:var(--omr)}
+.bell svg{width:44px;height:44px;margin-bottom:4px}
+.bell .bl{transform-box:view-box;transform-origin:24px 6px;animation:ring 1s var(--d,0s) both}
+.bell .wv{fill:none;stroke-width:2.4;opacity:0;animation:wave 1s var(--d,0s) both}
+.bell.ring .bl{animation:ring2 1s both}
+.bell.ring .wv{animation:wave2 1s both}
+.bell b{font-size:17px;font-weight:900}
+.bell small{font-size:13.5px;color:var(--muted);line-height:1.35}
+@keyframes ring{0%,100%{transform:none}10%{transform:rotate(18deg)}25%{transform:rotate(-15deg)}40%{transform:rotate(11deg)}
+  55%{transform:rotate(-8deg)}70%{transform:rotate(5deg)}85%{transform:rotate(-2deg)}}
+@keyframes ring2{0%,100%{transform:none}10%{transform:rotate(18deg)}25%{transform:rotate(-15deg)}40%{transform:rotate(11deg)}
+  55%{transform:rotate(-8deg)}70%{transform:rotate(5deg)}85%{transform:rotate(-2deg)}}
+@keyframes wave{0%{opacity:0}15%,60%{opacity:1}100%{opacity:0}}
+@keyframes wave2{0%{opacity:0}15%,60%{opacity:1}100%{opacity:0}}
+
+/* ---------- timeline steps ---------- */
+.steps{position:relative}
+.steps::before{content:"";position:absolute;left:18px;top:16px;bottom:30px;border-left:2px dashed var(--omr-l)}
+.step{position:relative;display:grid;grid-template-columns:38px 1fr;column-gap:12px;padding-bottom:24px}
+.mk{position:relative;z-index:1;width:38px;height:24px;margin-top:3px;border:1.6px solid var(--omr);border-radius:50%;
+  background:#fff;display:grid;place-items:center}
+.mk::after{content:"";position:absolute;inset:2px;border-radius:50%;background:#000;animation:mark .4s ease-out .15s both}
+.mk b{position:relative;z-index:1;font-size:13px;font-weight:900;color:#fff;animation:numw .4s .15s both}
+@keyframes numw{from{color:var(--omr)}}
+.when{display:inline-block;font-size:14px;font-weight:800;color:var(--omr-d);background:var(--omr-t);border-radius:4px;padding:0 7px;margin-bottom:4px}
+.sb h3{margin-bottom:6px}
+
+/* ---------- desk / bag / submit ---------- */
+.zone{border:1.5px solid var(--omr-l);border-radius:12px;padding:16px;margin-bottom:14px}
+.zone h3{margin-bottom:12px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.items li{display:grid;justify-items:center;align-content:start;gap:6px;padding:12px 4px 10px;background:var(--omr-t);border-radius:10px;
+  text-align:center;font-size:14px;font-weight:800;line-height:1.3;animation:drop .55s var(--spring) both;animation-delay:calc(var(--i)*.1s + .15s)}
+@keyframes drop{from{transform:translateY(-18px) scale(.9);opacity:0}}
+.items small,.tools small{display:block;font-size:12px;font-weight:700;color:var(--omr-d);line-height:1.3}
+.pair{display:grid;gap:10px;margin-top:14px}
+.mini{display:flex;gap:12px;align-items:center}
+.mini span{display:grid}
+.mini b{font-weight:800}
+@media (min-width:560px){.pair{grid-template-columns:1fr 1fr}}
+
+.fp{width:100%;height:auto;margin-top:12px}
+.fp .bg{animation:bagout 1s var(--out) both;animation-delay:calc(var(--i)*.12s + .5s)}
+.fp .ar{stroke-dashoffset:0;animation:march 1.4s linear .3s both}
+@keyframes bagout{0%{transform:translateY(-96px);opacity:0}25%{opacity:1}100%{transform:none}}
+@keyframes march{from{stroke-dashoffset:42;opacity:0}20%{opacity:1}}
+.gl{display:grid;gap:4px;margin-top:10px;font-size:15px}
+.gl div{display:flex;flex-wrap:wrap;column-gap:8px}
+.gl dt{font-weight:800;color:var(--omr-d)}
+
+.ph{width:min(100%,300px);height:auto;margin:4px auto 0}
+.ph .pm{transform-box:fill-box;transform-origin:center;transform:translate(139px,14px) rotate(5deg);animation:drop2 3.4s .4s both}
+.ph .scr{fill:#2B2833;animation:screen 3.4s .4s both}
+.ph .pw{opacity:0;transform-box:fill-box;transform-origin:center;animation:power 3.4s .4s both}
+@keyframes drop2{0%,46%{transform:none}72%{transform:translate(139px,-8px) rotate(8deg)}100%{transform:translate(139px,14px) rotate(5deg)}}
+@keyframes screen{0%,26%{fill:#A9C8FF}40%,100%{fill:#2B2833}}
+@keyframes power{0%,10%{opacity:0;transform:scale(.6)}18%{opacity:1;transform:scale(1.1)}24%{transform:scale(.95)}30%{opacity:1;transform:scale(1.05)}40%,100%{opacity:0;transform:scale(.9)}}
+.devs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.devs li{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border:1.5px solid var(--omr-l);border-radius:99px;font-size:14.5px;font-weight:700}
+.devs .ic{width:30px;height:30px}
+
+/* ---------- OMR ---------- */
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.tools li{display:grid;justify-items:center;text-align:center;gap:2px;padding:12px 4px;border-radius:12px;background:var(--omr-t);
+  animation:drop .55s var(--spring) both;animation-delay:calc(var(--i)*.12s + .1s)}
+.tools .ic{width:44px;height:44px;margin-bottom:4px}
+.tools b{font-size:17px;font-weight:900}
+.tools span{font-size:14px;line-height:1.35;color:var(--ink)}
+
+.demo{display:grid;gap:12px}
+.dm{width:100%;max-width:400px;height:auto;margin:0 auto;overflow:visible}
+.dm .dk{animation:mark .3s ease-out both}
+.dm .dk1{animation-delay:.68s}.dm .dk2{animation-delay:1.44s}.dm .dk3{animation-delay:4.25s}.dm .dk4{animation-delay:5.15s}
+.dm .tp{animation:tape .9s ease-in-out 2.4s both}
+.dm .dt{opacity:0;stroke:var(--ink);stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round;fill:none;animation:disp 1.4s ease-in-out 2.2s both}
+.dm .dp{opacity:0;animation:penC 7.2s linear both}
+@keyframes tape{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes disp{0%{transform:translate(76px,82px);opacity:0}12%{opacity:1}78%{transform:translate(134px,82px);opacity:1}100%{transform:translate(150px,74px);opacity:0}}
+@keyframes penC{
+  0%{transform:translate(300px,-20px);opacity:0}
+  7%{transform:translate(144px,42px);opacity:1}9%{transform:translate(156px,43px)}11%{transform:translate(146px,41px)}13%{transform:translate(150px,42px)}
+  18%{transform:translate(100px,80px)}20%{transform:translate(112px,81px)}22%{transform:translate(102px,79px)}24%{transform:translate(106px,80px);opacity:1}
+  29%,52%{transform:translate(300px,60px);opacity:0}
+  57%{transform:translate(188px,80px);opacity:1}59%{transform:translate(200px,81px)}61%{transform:translate(190px,79px)}63%{transform:translate(194px,80px)}
+  69%{transform:translate(56px,118px)}71%{transform:translate(68px,119px)}73%{transform:translate(58px,117px)}76%{transform:translate(62px,118px);opacity:1}
+  86%,100%{transform:translate(300px,150px);opacity:0}}
+.cap{display:grid;gap:6px}
+.cap li{display:flex;gap:10px;align-items:flex-start;font-weight:700;line-height:1.5}
+.cn{flex:none;display:grid;place-items:center;width:30px;height:20px;margin-top:2px;border-radius:50%;background:#000;color:#fff;font-size:12px;font-weight:900}
+.cap .c1{animation:cap1 7.2s both}.cap .c2{animation:cap2 7.2s both}.cap .c3{animation:cap3 7.2s both}
+@keyframes cap1{0%,27%{opacity:1}31%,94%{opacity:.32}100%{opacity:1}}
+@keyframes cap2{0%,27%{opacity:.32}31%,52%{opacity:1}56%,94%{opacity:.32}100%{opacity:1}}
+@keyframes cap3{0%,53%{opacity:.32}57%,100%{opacity:1}}
+.replay{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:5px 14px 5px 10px;border:1.5px solid var(--ink);border-radius:99px;
+  background:#fff;font-size:14.5px;font-weight:800}
+.replay svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.replay:hover{background:var(--omr-t)}
+html:not(.js) .replay{display:none}
+
+.nolab,.rlab{margin-top:16px;font-size:15px;font-weight:900;color:var(--omr-d)}
+.nos{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:8px}
+.nos li{display:grid;justify-items:center;align-content:start;width:72px;text-align:center;font-size:14px;font-weight:800;line-height:1.35}
+.nos small{display:block;font-size:12px;font-weight:600;color:var(--muted);line-height:1.3;margin-top:2px}
+.nos.big{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px}.nos.big li{width:auto}
+.ico{position:relative;display:grid;place-items:center;width:52px;height:52px;margin-bottom:4px}
+.ico .ic{width:36px;height:36px}
+.no{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--omr);stroke-width:3.4;stroke-linecap:round}
+.no circle,.no path{stroke-dasharray:1;stroke-dashoffset:0;animation:ink .45s var(--out) both;animation-delay:calc(var(--i,0)*.14s + .3s)}
+.no path{animation-delay:calc(var(--i,0)*.14s + .62s)}
+.nos li{--i:0}
+
+.essay{position:relative;margin-top:14px;padding:0 14px 4px;border-radius:8px;border:1.5px solid var(--omr-l);
+  background:#fff repeating-linear-gradient(to bottom,transparent 0 38px,var(--omr-l) 38px 39px,transparent 39px 48px);
+  font-size:18px;line-height:48px;font-weight:600}
+.essay p{white-space:nowrap}
+.fx{position:relative;display:inline-block;margin:0 2px}
+.x{position:relative;display:inline-block}
+.x::before,.x::after{content:"";position:absolute;left:-3px;right:-3px;height:1.8px;background:#000;transform-origin:left;animation:strike .35s ease-out both}
+.x::before{top:44%;animation-delay:.6s}.x::after{top:58%;animation-delay:.9s}
+.nw{position:absolute;left:-4px;right:-4px;top:-5px;text-align:center;font-size:15px;line-height:1.1;white-space:nowrap;animation:write .55s ease-out 1.35s both}
+@keyframes strike{from{transform:scaleX(0)}}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.sep{display:grid;gap:2px;margin:0 0 14px;padding:14px 14px 10px;border:2.5px solid var(--omr);border-radius:12px;background:#fff}
+.sept{font-size:17px;line-height:1.6}
+.sept b{font-weight:800}
+.subj{display:inline-block;margin-right:6px;padding:0 10px;border-radius:999px;background:var(--omr);color:#fff;font-size:15px;font-weight:900;line-height:26px;vertical-align:1px}
+.sepk{color:var(--omr-d);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.sepx{font-weight:800;color:var(--omr-d)}
+.sepv{display:block;width:min(100%,250px);height:auto;margin:8px auto 0;overflow:visible}
+.sepv .dr{stroke-dasharray:1;animation:ink .4s var(--out) both;animation-delay:var(--d,0s)}
+.sepv .sh2{animation:sepin .5s var(--out) 1.1s both}
+@keyframes sepin{from{transform:translateX(14px);opacity:0}}
+
+.stars{margin:4px 0 14px;padding:16px;border-radius:12px;background:#fff;border:2.5px solid var(--ink)}
+.stars h3{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.st{color:var(--omr);letter-spacing:1px;font-size:16px}
+.stars li{font-size:17px;font-weight:800;line-height:1.55}
+.stars li+li{margin-top:8px}
+.stars mark{color:var(--ink);padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background:linear-gradient(transparent 52%,var(--hl) 52% 94%,transparent 94%) no-repeat 0 0/100% 100%;
+  animation:hl .8s var(--out) both;animation-delay:calc(var(--i)*.28s + .3s)}
+@keyframes hl{from{background-size:0% 100%}}
+
+.tapebox h3{display:flex;align-items:center;gap:8px}
+.tapebox h3 .ic{width:34px;height:34px}
+.strip{position:relative;height:14px;margin:0 0 14px;border-radius:2px}
+.strip span{position:absolute;inset:0;background:#fff;border:1px solid #D9D4DF;border-radius:2px;
+  box-shadow:0 2px 0 rgba(0,0,0,.05);transform-origin:left;animation:unroll 1.3s var(--out) .2s both}
+@keyframes unroll{from{transform:scaleX(0)}}
+
+/* ---------- wear ---------- */
+.wear{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center}
+.stk{width:92px;height:92px;overflow:visible}
+.stk .sk{transform-box:fill-box;transform-origin:center;animation:stick .5s var(--spring) both;animation-delay:calc(var(--i)*.22s + .5s)}
+@keyframes stick{from{transform:translate(18px,-26px) rotate(-40deg) scale(1.5);opacity:0}}
+.wear h3{margin-bottom:6px}
+.prep{display:grid;gap:10px;margin-bottom:14px}
+.prep li{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--omr-t)}
+.prep p{display:grid}
+.prep b{font-weight:800}
+
+.lf{position:relative;display:grid;gap:12px;margin-top:14px}
+.lf::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;border-left:2px dashed var(--omr-l)}
+.lf li{position:relative;z-index:1;display:flex;align-items:center;gap:12px;font-weight:700;margin:0 -8px 0 0;padding-right:8px}
+.lf li::before{content:"";position:absolute;z-index:-1;left:44px;right:0;top:4px;bottom:4px;border-radius:8px;background:var(--omr-t);
+  opacity:0;animation:here 4.8s ease-in-out infinite both;animation-delay:calc(var(--i,0)*1.2s + .3s)}
+.lf li span{padding:4px 0 4px 6px}
+.lf .ic{background:#fff;border-radius:8px}
+@keyframes here{0%{opacity:0;transform:translateX(-6px)}6%,22%{opacity:1;transform:none}30%,100%{opacity:0}}
+.one{display:flex;align-items:center;gap:14px;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--omr-t)}
+.one>b{font-weight:800}
+.onei{position:relative;flex:none;width:46px;height:44px}
+.onei .ic{width:44px;height:44px;animation:drop .55s var(--spring) .3s both}
+.onen{position:absolute;right:-6px;top:-6px;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--omr);color:#fff;font-size:13px;font-weight:900;box-shadow:0 0 0 2px var(--omr-t);animation:pop .45s var(--spring) .85s both}
+@keyframes pop{from{transform:scale(0)}}
+
+.scan{display:grid;gap:12px}
+.md{width:min(100%,220px);height:auto;margin:0 auto;overflow:visible}
+.md .wd{transform:translateY(64px);animation:sweep 2.6s ease-in-out infinite alternate both}
+.md .wv{animation:blink .65s steps(2,jump-none) infinite}
+@keyframes sweep{from{transform:translateY(26px)}to{transform:translateY(112px)}}
+@keyframes blink{from{opacity:1}to{opacity:.15}}
+@media (min-width:560px){.scan{grid-template-columns:190px 1fr;align-items:center}.wear{grid-template-columns:110px 1fr}.stk{width:110px;height:110px}}
+
+/* ---------- rule ---------- */
+.rp{margin-bottom:12px}
+.pen{border:2.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.pen div{display:grid;grid-template-columns:64px 1fr}
+.pen div+div{border-top:1.5px solid var(--ink)}
+.pen dt{display:grid;place-items:center;background:var(--ink);color:#fff;font-weight:900}
+.pen dd{padding:10px 12px}
+.rlab{color:var(--ink)}
+#rule .dl{margin-top:6px}
+
+/* ---------- checklist ---------- */
+.chkwrap{position:relative;padding:4px 0 0}
+.chk{display:grid;gap:8px}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:12px 12px;border:1.5px solid var(--omr-l);border-radius:12px;cursor:pointer;transition:background .2s}
+.chk input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.bb{position:relative;flex:none;width:36px;height:23px;margin-top:2px;border:1.6px solid var(--omr);border-radius:50%;background:#fff}
+.bb::after{content:"";position:absolute;inset:2px;border-radius:50%;background:#000;clip-path:inset(0 100% 0 0);transition:clip-path .35s ease-out}
+.chk input:checked+.bb::after{clip-path:inset(0 0 0 0)}
+.chk input:focus-visible+.bb{outline:3px solid var(--ink);outline-offset:3px}
+.chk input:checked~.tx b{color:var(--muted)}
+.chk label:has(input:checked){background:var(--omr-t)}
+.tx{display:grid;line-height:1.45}
+.tx b{font-weight:800;transition:color .2s}
+.tx small{font-size:14px;color:var(--muted)}
+.prog{margin-top:12px;font-weight:900;color:var(--omr-d)}
+.stamp{position:absolute;right:4px;bottom:-12px;padding:2px 14px;border:3.5px solid var(--omr);border-radius:10px;color:var(--omr);
+  font-size:26px;font-weight:900;letter-spacing:.06em;opacity:0;transform:rotate(-10deg);pointer-events:none;background:rgba(255,255,255,.85)}
+.chkwrap.done .stamp{opacity:1;animation:stamp .5s var(--spring) both}
+@keyframes stamp{from{opacity:0;transform:rotate(-10deg) scale(1.8)}}
+
+/* ---------- footer ---------- */
+.end{margin:28px 20px 18px 12px;padding-top:16px;border-top:2px solid var(--omr);font-weight:800}
+.end .fine{margin-top:4px;font-size:13.5px;font-weight:500;color:var(--muted)}
+
+/* ---------- scene gating: play only once in view, pause when off-screen ---------- */
+html.js .scene:not(.in) *,html.js .scene:not(.in) *::before,html.js .scene:not(.in) *::after,
+html.js .scene:not(.on) *,html.js .scene:not(.on) *::before,html.js .scene:not(.on) *::after,
+html.js .step:not(.in) .mk::after,html.js .step:not(.in) .mk b{animation-play-state:paused!important}
+
+/* ---------- reduced motion / print: show finished states ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .sheet{box-shadow:none;max-width:none}
+  .nav,.replay,.stamp{display:none!important}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .card,.zone,.step,.stars,.pen{break-inside:avoid}
+}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-csp" viewBox="0 0 48 48"><g transform="rotate(-40 24 24)"><rect class="k" x="3" y="19" width="33" height="10" rx="3"/><rect class="w" x="9" y="21.2" width="12" height="5.6" rx="1" stroke-width="1.4"/><path class="k" d="M36 20.5h3.5l5.5 3.5-5.5 3.5H36z"/></g></symbol>
+<symbol id="i-ball" viewBox="0 0 48 48"><g transform="rotate(-40 24 24)"><rect class="w" x="4" y="20.5" width="33" height="7" rx="3.5"/><path class="k" d="M4 24a3.5 3.5 0 0 1 3.5-3.5H12v7H7.5A3.5 3.5 0 0 1 4 24z"/><path class="g" d="M37 21l6 3-6 3z"/><path d="M14 20.5v-3h10"/></g></symbol>
+<symbol id="i-pencil" viewBox="0 0 48 48"><g transform="rotate(-40 24 24)"><rect class="y" x="5" y="19.5" width="29" height="9"/><path class="wd" d="M34 19.5l9 4.5-9 4.5z"/><path class="k n" d="M40 22.5l3 1.5-3 1.5z"/><rect class="p" x="1" y="19.5" width="5" height="9" rx="1.5"/></g></symbol>
+<symbol id="i-sharp" viewBox="0 0 48 48"><g transform="rotate(-40 24 24)"><rect class="p" x="3" y="20.5" width="31" height="7" rx="2"/><path class="g" d="M34 21h4l4 3-4 3h-4z"/><path d="M42 24h3"/><path d="M10 20.5v7M14 20.5v7"/></g></symbol>
+<symbol id="i-tape" viewBox="0 0 48 48"><rect class="w" x="5" y="11" width="33" height="24" rx="10"/><circle class="p" cx="18" cy="23" r="6.5"/><circle class="w" cx="18" cy="23" r="2.2"/><path class="w" d="M36 27l8 3-2 6-8-2.5z"/></symbol>
+<symbol id="i-watch" viewBox="0 0 48 48"><rect class="k" x="18" y="3" width="12" height="10" rx="2"/><rect class="k" x="18" y="35" width="12" height="10" rx="2"/><circle class="w" cx="24" cy="24" r="12.5"/><path d="M24 24v-7.5M24 24l5.5 3"/></symbol>
+<symbol id="i-bottle" viewBox="0 0 48 48"><rect class="w" x="19" y="4" width="10" height="6.5" rx="1.5"/><path class="b" d="M17 15a4.5 4.5 0 0 1 4.5-4.5h5A4.5 4.5 0 0 1 31 15v24a4.5 4.5 0 0 1-4.5 4.5h-5A4.5 4.5 0 0 1 17 39z"/><path d="M17 22h14" stroke-width="1.6"/></symbol>
+<symbol id="i-bag" viewBox="0 0 48 48"><path d="M18 13v-2a6 6 0 0 1 12 0v2"/><rect class="p" x="10" y="13" width="28" height="30" rx="8"/><rect class="w" x="16" y="28" width="16" height="10" rx="3"/></symbol>
+<symbol id="i-case" viewBox="0 0 48 48"><rect class="w" x="4" y="15" width="40" height="18" rx="7"/><path d="M9 21.5h30"/><circle class="k n" cx="36" cy="21.5" r="2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 48 48"><rect class="k" x="13" y="4" width="22" height="40" rx="5"/><rect class="s" x="16.5" y="8.5" width="15" height="29" rx="1.5" stroke="none"/></symbol>
+<symbol id="i-swatch" viewBox="0 0 48 48"><rect class="k" x="18" y="3" width="12" height="42" rx="3"/><rect class="k" x="12" y="12" width="24" height="24" rx="6.5"/><rect class="s" x="15.5" y="15.5" width="17" height="17" rx="4" stroke="none"/></symbol>
+<symbol id="i-glass" viewBox="0 0 48 48"><circle class="w" cx="14" cy="26" r="8.5"/><circle class="w" cx="34" cy="26" r="8.5"/><path d="M22.5 25c1-1.6 2-1.6 3 0M5.5 24L3 19M42.5 24L45 19"/><circle class="r n" cx="40" cy="17" r="2.6"/></symbol>
+<symbol id="i-buds" viewBox="0 0 48 48"><circle class="w" cx="15" cy="16" r="7.5"/><rect class="w" x="12" y="21" width="6" height="20" rx="3"/><circle class="w" cx="33" cy="16" r="7.5"/><rect class="w" x="30" y="21" width="6" height="20" rx="3"/></symbol>
+<symbol id="i-cam" viewBox="0 0 48 48"><rect class="k" x="7" y="14" width="34" height="22" rx="5"/><circle class="w" cx="24" cy="25" r="7"/><circle class="k n" cx="24" cy="25" r="3"/><circle class="r n" cx="35" cy="19" r="1.8"/></symbol>
+<symbol id="i-shirt" viewBox="0 0 48 48"><path class="p" d="M17 6.5L5.5 13l4.5 9.5 5-2.6V42h18V19.9l5 2.6 4.5-9.5L31 6.5c-1.2 3.1-3.9 4.9-7 4.9s-5.8-1.8-7-4.9z"/><path d="M19 22v17M29 22v17" stroke="var(--omr)" stroke-width="2"/></symbol>
+<symbol id="i-collar" viewBox="0 0 48 48"><path class="w" d="M16 6.5L5.5 13l4.5 9.5 5-2.6V42h18V19.9l5 2.6 4.5-9.5L32 6.5"/><path class="w" d="M16 6.5l8 7.5 8-7.5"/><path d="M24 14v28"/><circle class="k n" cx="27.5" cy="21" r="1.8"/><circle class="k n" cx="27.5" cy="29" r="1.8"/><circle class="k n" cx="27.5" cy="37" r="1.8"/></symbol>
+<symbol id="i-sticker" viewBox="0 0 48 48"><path class="y" d="M9 9h30v19L28 39H9z"/><path class="w" d="M39 28h-9a2 2 0 0 0-2 2v9z"/></symbol>
+<symbol id="i-neck" viewBox="0 0 48 48"><path d="M11 7c0 13 5.5 21 13 23 7.5-2 13-10 13-23" stroke-width="2.6"/><path class="r" d="M24 29l4.5 5.5L24 41l-4.5-6.5z"/></symbol>
+<symbol id="i-brace" viewBox="0 0 48 48"><circle cx="24" cy="25" r="13" stroke-width="2.6"/><circle class="r" cx="24" cy="12" r="3.6"/><circle class="y" cx="35" cy="19" r="3"/><circle class="y" cx="13" cy="19" r="3"/><circle class="y" cx="35" cy="31" r="3"/><circle class="y" cx="13" cy="31" r="3"/></symbol>
+<symbol id="i-ring" viewBox="0 0 48 48"><circle cx="24" cy="31" r="11" stroke-width="3.4"/><path class="s" d="M18.5 14.5L24 7l5.5 7.5L24 20z"/></symbol>
+<symbol id="i-cap" viewBox="0 0 48 48"><path class="p" d="M8 30a16 16 0 0 1 32 0z"/><path class="p" d="M8 30h35.5a3.5 3.5 0 0 1-3.5 4.5H8z"/><circle class="k n" cx="24" cy="13.5" r="2.2"/></symbol>
+<symbol id="i-wand" viewBox="0 0 48 48"><rect class="k" x="20.5" y="26" width="7" height="19" rx="3.5"/><rect class="g" x="12" y="4" width="24" height="25" rx="7"/><rect class="w" x="17" y="9" width="14" height="14" rx="3.5"/></symbol>
+<symbol id="i-liquid" viewBox="0 0 48 48"><rect class="w" x="14" y="17" width="20" height="26" rx="4.5"/><rect class="k" x="18.5" y="5" width="11" height="12" rx="2"/><path d="M19 29h10" stroke-width="1.6"/></symbol>
+<symbol id="i-color" viewBox="0 0 48 48"><g transform="rotate(-18 24 24)"><rect class="r" x="7" y="9" width="8" height="31" rx="3"/></g><rect class="s" x="20" y="8" width="8" height="32" rx="3"/><g transform="rotate(18 24 24)"><rect class="m" x="33" y="9" width="8" height="31" rx="3"/></g></symbol>
+<symbol id="i-door" viewBox="0 0 48 48"><rect class="w" x="12" y="4" width="24" height="40" rx="2"/><path class="p" d="M16 8h16v32H16z" stroke="none"/><circle class="k n" cx="30" cy="25" r="2.2"/></symbol>
+<symbol id="i-office" viewBox="0 0 48 48"><path class="p" d="M5 18L24 6l19 12v25H5z"/><rect class="w" x="19" y="28" width="10" height="15"/><path d="M10 24h6M32 24h6M10 31h6M32 31h6"/></symbol>
+<symbol id="i-book" viewBox="0 0 48 48"><path class="s" d="M6 9h14a4 4 0 0 1 4 4v28a3.5 3.5 0 0 0-3.5-3.5H6z"/><path class="p" d="M42 9H28a4 4 0 0 0-4 4v28a3.5 3.5 0 0 1 3.5-3.5H42z"/></symbol>
+<symbol id="i-sheet" viewBox="0 0 48 48"><rect class="w" x="9" y="5" width="30" height="38" rx="2"/><path d="M15 14h18M15 21h18M15 28h11" stroke-width="1.8"/></symbol>
+<symbol id="i-dot" viewBox="0 0 48 48"><ellipse class="w" cx="24" cy="24" rx="17" ry="11" stroke="var(--omr)" stroke-width="2"/><circle class="k n" cx="24" cy="24" r="3"/></symbol>
+<symbol id="i-bell" viewBox="0 0 48 48"><path class="y" d="M24 5a2.6 2.6 0 0 1 2.6 2.6v1.2C32.8 10.2 36 15.4 36 21.5V30l4.2 5.2H7.8L12 30v-8.5c0-6.1 3.2-11.3 9.4-12.7V7.6A2.6 2.6 0 0 1 24 5z"/><circle class="k" cx="24" cy="39.6" r="3.6"/></symbol>
+<symbol id="i-hand" viewBox="0 0 48 48"><g class="p"><rect x="6" y="21" width="6" height="15" rx="3" transform="rotate(-38 9 28.5)"/><rect x="14" y="8" width="6" height="20" rx="3"/><rect x="20.5" y="4" width="6" height="24" rx="3"/><rect x="27" y="5.5" width="6" height="22.5" rx="3"/><rect x="33.5" y="10" width="6" height="18" rx="3"/><path d="M13.5 21h26v9.5c0 8.5-5.6 14-13 14s-13-5.5-13-14z"/></g></symbol>
+</defs>
+</svg>
+
+<div class="sheet">
+
+<header class="hero scene" id="top">
+  <div class="hd">
+    <p class="who"><span class="badge">1, 2학년</span>보평중학교 지필평가 안내</p>
+    <h1><span>시험 보는 날</span><span>이렇게 해요</span></h1>
+    <p class="sub">시험 유의사항과 OMR 카드 작성 요령을 한곳에 모았어요</p>
+  </div>
+  <figure class="idbox">
+    <svg class="idf" viewBox="0 0 236 306" role="img" aria-label="OMR 카드 학년, 반, 번호 칸 예시: 1학년 1반 33번"><rect x="1" y="1" width="234" height="304" rx="6" fill="#fff" stroke="var(--omr)" stroke-width="1.6"/><path d="M1 7a6 6 0 0 1 6-6h222a6 6 0 0 1 6 6v20H1z" fill="var(--omr)"/><g fill="#fff" font-size="12.5" font-weight="800" text-anchor="middle"><text x="30" y="18.5">학년</text><text x="96" y="18.5">반</text><text x="184" y="18.5">번호</text></g><path d="M52 27V305M140 27V305" stroke="var(--omr)" stroke-width="1.6"/><path d="M96 30V305M184 30V305" stroke="var(--omr-l)" stroke-width="1" stroke-dasharray="2 3"/><rect x="13" y="32" width="34" height="28" rx="2" fill="#fff" stroke="var(--omr-l)" stroke-width="1.2"/><rect x="57" y="32" width="34" height="28" rx="2" fill="#fff" stroke="var(--omr-l)" stroke-width="1.2"/><rect x="101" y="32" width="34" height="28" rx="2" fill="#fff" stroke="var(--omr-l)" stroke-width="1.2"/><rect x="145" y="32" width="34" height="28" rx="2" fill="#fff" stroke="var(--omr-l)" stroke-width="1.2"/><rect x="189" y="32" width="34" height="28" rx="2" fill="#fff" stroke="var(--omr-l)" stroke-width="1.2"/><g fill="#fff" stroke="var(--omr)" stroke-width="1.2"><ellipse cx="30" cy="76" rx="12.5" ry="8"/><ellipse cx="30" cy="99" rx="12.5" ry="8"/><ellipse cx="30" cy="122" rx="12.5" ry="8"/><ellipse cx="30" cy="145" rx="12.5" ry="8"/><ellipse cx="30" cy="168" rx="12.5" ry="8"/><ellipse cx="30" cy="191" rx="12.5" ry="8"/><ellipse cx="30" cy="214" rx="12.5" ry="8"/><ellipse cx="30" cy="237" rx="12.5" ry="8"/><ellipse cx="30" cy="260" rx="12.5" ry="8"/><ellipse cx="30" cy="283" rx="12.5" ry="8"/><ellipse cx="74" cy="76" rx="12.5" ry="8"/><ellipse cx="74" cy="99" rx="12.5" ry="8"/><ellipse cx="74" cy="122" rx="12.5" ry="8"/><ellipse cx="74" cy="145" rx="12.5" ry="8"/><ellipse cx="74" cy="168" rx="12.5" ry="8"/><ellipse cx="74" cy="191" rx="12.5" ry="8"/><ellipse cx="74" cy="214" rx="12.5" ry="8"/><ellipse cx="74" cy="237" rx="12.5" ry="8"/><ellipse cx="74" cy="260" rx="12.5" ry="8"/><ellipse cx="74" cy="283" rx="12.5" ry="8"/><ellipse cx="118" cy="76" rx="12.5" ry="8"/><ellipse cx="118" cy="99" rx="12.5" ry="8"/><ellipse cx="118" cy="122" rx="12.5" ry="8"/><ellipse cx="118" cy="145" rx="12.5" ry="8"/><ellipse cx="118" cy="168" rx="12.5" ry="8"/><ellipse cx="118" cy="191" rx="12.5" ry="8"/><ellipse cx="118" cy="214" rx="12.5" ry="8"/><ellipse cx="118" cy="237" rx="12.5" ry="8"/><ellipse cx="118" cy="260" rx="12.5" ry="8"/><ellipse cx="118" cy="283" rx="12.5" ry="8"/><ellipse cx="162" cy="76" rx="12.5" ry="8"/><ellipse cx="162" cy="99" rx="12.5" ry="8"/><ellipse cx="162" cy="122" rx="12.5" ry="8"/><ellipse cx="162" cy="145" rx="12.5" ry="8"/><ellipse cx="162" cy="168" rx="12.5" ry="8"/><ellipse cx="162" cy="191" rx="12.5" ry="8"/><ellipse cx="162" cy="214" rx="12.5" ry="8"/><ellipse cx="162" cy="237" rx="12.5" ry="8"/><ellipse cx="162" cy="260" rx="12.5" ry="8"/><ellipse cx="162" cy="283" rx="12.5" ry="8"/><ellipse cx="206" cy="76" rx="12.5" ry="8"/><ellipse cx="206" cy="99" rx="12.5" ry="8"/><ellipse cx="206" cy="122" rx="12.5" ry="8"/><ellipse cx="206" cy="145" rx="12.5" ry="8"/><ellipse cx="206" cy="168" rx="12.5" ry="8"/><ellipse cx="206" cy="191" rx="12.5" ry="8"/><ellipse cx="206" cy="214" rx="12.5" ry="8"/><ellipse cx="206" cy="237" rx="12.5" ry="8"/><ellipse cx="206" cy="260" rx="12.5" ry="8"/><ellipse cx="206" cy="283" rx="12.5" ry="8"/></g><g fill="var(--omr)" font-size="10" font-weight="700" text-anchor="middle"><text x="30" y="79.5">0</text><text x="30" y="102.5">1</text><text x="30" y="125.5">2</text><text x="30" y="148.5">3</text><text x="30" y="171.5">4</text><text x="30" y="194.5">5</text><text x="30" y="217.5">6</text><text x="30" y="240.5">7</text><text x="30" y="263.5">8</text><text x="30" y="286.5">9</text><text x="74" y="79.5">0</text><text x="74" y="102.5">1</text><text x="74" y="125.5">2</text><text x="74" y="148.5">3</text><text x="74" y="171.5">4</text><text x="74" y="194.5">5</text><text x="74" y="217.5">6</text><text x="74" y="240.5">7</text><text x="74" y="263.5">8</text><text x="74" y="286.5">9</text><text x="118" y="79.5">0</text><text x="118" y="102.5">1</text><text x="118" y="125.5">2</text><text x="118" y="148.5">3</text><text x="118" y="171.5">4</text><text x="118" y="194.5">5</text><text x="118" y="217.5">6</text><text x="118" y="240.5">7</text><text x="118" y="263.5">8</text><text x="118" y="286.5">9</text><text x="162" y="79.5">0</text><text x="162" y="102.5">1</text><text x="162" y="125.5">2</text><text x="162" y="148.5">3</text><text x="162" y="171.5">4</text><text x="162" y="194.5">5</text><text x="162" y="217.5">6</text><text x="162" y="240.5">7</text><text x="162" y="263.5">8</text><text x="162" y="286.5">9</text><text x="206" y="79.5">0</text><text x="206" y="102.5">1</text><text x="206" y="125.5">2</text><text x="206" y="148.5">3</text><text x="206" y="171.5">4</text><text x="206" y="194.5">5</text><text x="206" y="217.5">6</text><text x="206" y="240.5">7</text><text x="206" y="263.5">8</text><text x="206" y="286.5">9</text></g><path class="hw hw1" d="M26 39.5l4.5-4.5v22" pathLength="1" fill="none" stroke="#000" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path class="hw hw2" d="M74 35c4.6 0 6.6 5 6.6 11s-2 11-6.6 11-6.6-5-6.6-11 2-11 6.6-11z" pathLength="1" fill="none" stroke="#000" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path class="hw hw3" d="M114 39.5l4.5-4.5v22" pathLength="1" fill="none" stroke="#000" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path class="hw hw4" d="M156 37.5c2.5-3 11.5-3.2 11.5 2.3 0 3.6-4 4.8-6.5 4.8 3.2 0 7.6 1.2 7.6 5.8 0 6.2-9 6.4-12.6 2.6" pathLength="1" fill="none" stroke="#000" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path class="hw hw5" d="M200 37.5c2.5-3 11.5-3.2 11.5 2.3 0 3.6-4 4.8-6.5 4.8 3.2 0 7.6 1.2 7.6 5.8 0 6.2-9 6.4-12.6 2.6" pathLength="1" fill="none" stroke="#000" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><ellipse class="im im1" cx="30" cy="99" rx="11.5" ry="7.2" fill="#000"/><ellipse class="im im2" cx="74" cy="76" rx="11.5" ry="7.2" fill="#000"/><ellipse class="im im3" cx="118" cy="99" rx="11.5" ry="7.2" fill="#000"/><ellipse class="im im4" cx="162" cy="145" rx="11.5" ry="7.2" fill="#000"/><ellipse class="im im5" cx="206" cy="145" rx="11.5" ry="7.2" fill="#000"/><g class="pa"><g><g transform="rotate(28)"><path d="M0 0L-2.6-8H2.6z" fill="#C9C5CF" stroke="#1F1D29" stroke-width="1.2" stroke-linejoin="round"/><rect x="-4" y="-44" width="8" height="36" rx="3" fill="#fff" stroke="#1F1D29" stroke-width="1.6"/><rect x="-4" y="-52" width="8" height="12" rx="3" fill="#000"/><path d="M4 -47v15" stroke="#1F1D29" stroke-width="1.6" stroke-linecap="round"/></g></g></g><g class="pb"><g><g transform="rotate(28)"><path d="M0 0L-3.6-8.5H3.6z" fill="#000"/><rect x="-5.2" y="-48" width="10.4" height="40" rx="3" fill="#000"/><rect x="-4" y="-37" width="8" height="12" rx="1" fill="#fff"/></g></g></g></svg>
+    <figcaption class="idcap"><b>예시: 1학년 1반 33번</b><span>칸에 쓰는 건 검은색 볼펜, 마킹은 컴싸</span></figcaption>
+  </figure>
+</header>
+
+<nav class="nav" aria-label="바로가기">
+  <ul>
+    <li><a href="#flow">시험 순서</a></li>
+    <li><a href="#desk">책상과 가방</a></li>
+    <li><a href="#omr">OMR 카드</a></li>
+    <li><a href="#wear">복장과 준비</a></li>
+    <li><a href="#rule">부정행위</a></li>
+    <li><a href="#check">아침 체크</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ============ 시험 순서 ============ -->
+<section class="sec" id="flow" aria-labelledby="h-flow">
+  <div class="sh"><h2 id="h-flow">시험 시간 순서대로 알아봐요</h2></div>
+
+  <div class="scene">
+    <p class="lede">시험 시간에는 종이 세 번 울려요. 종소리를 누르면 다시 울려요.</p>
+    <div class="bells">
+      <button type="button" class="bell" style="--d:.2s">
+        <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g class="bl"><use href="#i-bell"/></g><path class="wv" d="M6 14a20 20 0 0 0-2 10M42 14a20 20 0 0 1 2 10" stroke="var(--omr)"/></svg>
+        <b>예비령</b><small>시험 시작 전<br>준비 종</small>
+      </button>
+      <button type="button" class="bell" style="--d:1.1s">
+        <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g class="bl"><use href="#i-bell"/></g><path class="wv" d="M6 14a20 20 0 0 0-2 10M42 14a20 20 0 0 1 2 10" stroke="var(--omr)"/></svg>
+        <b>본령</b><small>시험 시작 종</small>
+      </button>
+      <button type="button" class="bell" style="--d:2s">
+        <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g class="bl"><use href="#i-bell"/></g><path class="wv" d="M6 14a20 20 0 0 0-2 10M42 14a20 20 0 0 1 2 10" stroke="var(--omr)"/></svg>
+        <b>종료령</b><small>시험 끝 종</small>
+      </button>
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li class="step">
+      <span class="mk" aria-hidden="true"><b>1</b></span>
+      <div class="sb">
+        <p class="when">시험 전</p>
+        <h3>짐을 정리하고 전자기기를 내요</h3>
+        <ul class="dl">
+          <li>책상 위에는 컴퓨터용 사인펜, 검은색 볼펜, 연필, 샤프만 둬요. 개인 수정테이프는 쓸 수 없어요.</li>
+          <li>학교 수정테이프는 <strong>1인당 1개씩</strong> 나눠 줘요. 추가로 받을 수 없어요.</li>
+          <li>필통을 포함한 나머지 물건은 모두 가방에 넣어 복도에 둬요.</li>
+          <li>전자기기는 <strong>전원을 끄고</strong> 모두 내요.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="step">
+      <span class="mk" aria-hidden="true"><b>2</b></span>
+      <div class="sb">
+        <p class="when">시험지를 나눠 주기 전</p>
+        <h3>안경과 금속탐지기 확인</h3>
+        <ul class="dl">
+          <li>안경을 벗어 책상 위에 놓고 이상이 없는지 확인받을 수 있어요.</li>
+          <li>감독 선생님이 금속탐지기 검사를 하면 안내에 따라 협조해요. 정당한 이유 없이 거부하면 <em class="warn">부정행위</em>로 처리해요.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="step">
+      <span class="mk" aria-hidden="true"><b>3</b></span>
+      <div class="sb">
+        <p class="when">시험지와 OMR 카드를 받으면</p>
+        <h3>확인하고 OMR 카드에 써요</h3>
+        <ul class="dl">
+          <li>학년, 과목, 페이지 수, 인쇄 상태를 확인해요.</li>
+          <li>OMR 카드에 학년, 반, 번호, 이름, 과목코드, 평가명, 과목명을 <strong>검은색 볼펜</strong>으로 또박또박 쓰고, <strong>컴퓨터용 사인펜</strong>으로 해당 칸에 정확히 마킹해요.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="step">
+      <span class="mk" aria-hidden="true"><b>4</b></span>
+      <div class="sb">
+        <p class="when">본령이 울리기 전</p>
+        <h3>시험지를 뒤집어 놓고 기다려요</h3>
+        <ul class="dl">
+          <li>시험지는 뒤집어 놓고, OMR 카드와 함께 책상에 올려 둔 채 본령이 울릴 때까지 기다려요.</li>
+          <li>본령이 울리기 전에 문제를 풀면 <em class="warn">부정행위</em>예요.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="step">
+      <span class="mk" aria-hidden="true"><b>5</b></span>
+      <div class="sb">
+        <p class="when">시험 중</p>
+        <h3>끝날 때까지 교실에 있어요</h3>
+        <ul class="dl">
+          <li>시험이 끝나기 전에는 교실 밖으로 나갈 수 없어요.</li>
+          <li>화장실에 가야 하면 답안지를 뒤집어 놓고 감독 선생님 안내에 따라 다녀온 뒤 시험을 이어서 봐요. 다시 들어올 때 복도 감독 선생님이 금속탐지기 검사를 해요.</li>
+          <li>문제를 다 풀었어도 다른 과목 책이나 연습장을 올려놓지 않아요.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="step">
+      <span class="mk" aria-hidden="true"><b>6</b></span>
+      <div class="sb">
+        <p class="when">종료령이 울리면</p>
+        <h3>필기도구를 내려놓아요</h3>
+        <ul class="dl">
+          <li>필기도구를 내려놓고 손을 책상 밑으로 내린 뒤 감독 선생님 지시를 따라요.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="step">
+      <span class="mk" aria-hidden="true"><b>7</b></span>
+      <div class="sb">
+        <p class="when">2교시 답안지를 걷은 직후</p>
+        <h3>학교 수정테이프를 반납해요</h3>
+        <ul class="dl">
+          <li>맨 뒷사람이 수정테이프를 걷어서 반납해요.</li>
+        </ul>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ 책상과 가방 ============ -->
+<section class="sec" id="desk" aria-labelledby="h-desk">
+  <div class="sh"><h2 id="h-desk">책상 위, 가방, 제출할 것</h2></div>
+
+  <div class="zone scene">
+    <h3>책상 위에는 이것만</h3>
+    <ul class="items">
+      <li style="--i:0"><svg class="ic" aria-hidden="true"><use href="#i-csp"/></svg>컴퓨터용<br>사인펜</li>
+      <li style="--i:1"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg>검은색<br>볼펜</li>
+      <li style="--i:2"><svg class="ic" aria-hidden="true"><use href="#i-tape"/></svg>학교<br>수정테이프<small>1인당 1개</small></li>
+      <li style="--i:3"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>연필</li>
+      <li style="--i:4"><svg class="ic" aria-hidden="true"><use href="#i-sharp"/></svg>샤프</li>
+    </ul>
+    <div class="pair">
+      <p class="mini"><svg class="ic" aria-hidden="true"><use href="#i-watch"/></svg><span><b>시계는 아날로그시계, 수능시계만</b>내지 않고 직접 가지고 있을 수 있어요.</span></p>
+      <p class="mini"><svg class="ic" aria-hidden="true"><use href="#i-bottle"/></svg><span><b>투명 물병은 의자 옆 바닥에</b>감독 선생님 확인을 받은 뒤 둘 수 있어요.</span></p>
+    </div>
+  </div>
+
+  <div class="zone scene">
+    <h3>나머지는 가방에 넣어 복도로</h3>
+    <p class="zt">필통을 포함한 나머지 물건은 모두 가방에 넣어 출입문 건너편 복도에 둬요.</p>
+    <svg class="fp" viewBox="0 0 320 212" role="img" aria-label="교실 배치도: 앞문은 오른쪽, 뒷문은 왼쪽이에요. 앞문 건너편 복도에 본반 가방, 뒷문 건너편 복도에 이동반 가방을 둬요">
+      <rect x="8" y="132" width="304" height="72" fill="var(--omr-t)"/>
+      <rect x="8" y="8" width="304" height="124" fill="#fff"/>
+      <rect x="304" y="34" width="6" height="74" rx="1" fill="#2F4A3F"/>
+      <g fill="var(--wood)" stroke="var(--ink)" stroke-width="1.2">
+        <rect x="30" y="16" width="28" height="13" rx="2"/><rect x="72" y="16" width="28" height="13" rx="2"/><rect x="114" y="16" width="28" height="13" rx="2"/><rect x="156" y="16" width="28" height="13" rx="2"/><rect x="198" y="16" width="28" height="13" rx="2"/><rect x="240" y="16" width="28" height="13" rx="2"/>
+        <rect x="30" y="36" width="28" height="13" rx="2"/><rect x="72" y="36" width="28" height="13" rx="2"/><rect x="114" y="36" width="28" height="13" rx="2"/><rect x="156" y="36" width="28" height="13" rx="2"/><rect x="198" y="36" width="28" height="13" rx="2"/><rect x="240" y="36" width="28" height="13" rx="2"/>
+        <rect x="30" y="56" width="28" height="13" rx="2"/><rect x="72" y="56" width="28" height="13" rx="2"/><rect x="114" y="56" width="28" height="13" rx="2"/><rect x="156" y="56" width="28" height="13" rx="2"/><rect x="198" y="56" width="28" height="13" rx="2"/><rect x="240" y="56" width="28" height="13" rx="2"/>
+        <rect x="30" y="76" width="28" height="13" rx="2"/><rect x="72" y="76" width="28" height="13" rx="2"/><rect x="114" y="76" width="28" height="13" rx="2"/><rect x="156" y="76" width="28" height="13" rx="2"/><rect x="198" y="76" width="28" height="13" rx="2"/><rect x="240" y="76" width="28" height="13" rx="2"/>
+        <rect x="30" y="96" width="28" height="13" rx="2"/><rect x="72" y="96" width="28" height="13" rx="2"/><rect x="114" y="96" width="28" height="13" rx="2"/><rect x="156" y="96" width="28" height="13" rx="2"/><rect x="198" y="96" width="28" height="13" rx="2"/><rect x="240" y="96" width="28" height="13" rx="2"/>
+      </g>
+      <path d="M30 132H8V8H312V132H290M258 132H62" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M30 126v12M62 126v12M258 126v12M290 126v12M8 204H312" stroke="var(--ink)" stroke-width="2.4"/>
+      <path class="ar" d="M46 138V166M274 138V166" stroke="var(--omr)" stroke-width="2" stroke-dasharray="3 4" fill="none"/>
+      <g fill="var(--omr-d)" font-size="12" font-weight="800" text-anchor="middle"><text x="46" y="125">뒷문</text><text x="274" y="125">앞문</text></g>
+      <text x="160" y="172" fill="var(--muted)" font-size="12" font-weight="700" text-anchor="middle">복도</text>
+      <text transform="translate(289 71) rotate(90)" fill="var(--muted)" font-size="10.5" font-weight="700" text-anchor="middle">칠판</text>
+      <g class="bags" stroke="var(--ink)" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <use class="bg" style="--i:0" href="#i-bag" x="19" y="172" width="20" height="20"/>
+        <use class="bg" style="--i:1" href="#i-bag" x="36" y="172" width="20" height="20"/>
+        <use class="bg" style="--i:2" href="#i-bag" x="53" y="172" width="20" height="20"/>
+        <use class="bg" style="--i:3" href="#i-bag" x="247" y="172" width="20" height="20"/>
+        <use class="bg" style="--i:4" href="#i-bag" x="264" y="172" width="20" height="20"/>
+        <use class="bg" style="--i:5" href="#i-bag" x="281" y="172" width="20" height="20"/>
+      </g>
+      <g fill="var(--ink)" font-size="12" font-weight="800"><text x="80" y="188">이동반 가방</text><text x="240" y="188" text-anchor="end">본반 가방</text></g>
+    </svg>
+    <dl class="gl">
+      <div><dt>앞문 쪽 복도</dt><dd>본반 가방 (이 교실이 원래 우리 반인 학생)</dd></div>
+      <div><dt>뒷문 쪽 복도</dt><dd>이동반 가방 (다른 교실에서 옮겨 와 시험 보는 학생)</dd></div>
+    </dl>
+  </div>
+
+  <div class="zone scene">
+    <h3>전자기기는 전원을 끄고 모두 내요</h3>
+    <svg class="ph" viewBox="0 0 260 130" aria-hidden="true">
+      <g class="gh">
+        <rect x="34" y="12" width="50" height="90" rx="9" fill="none" stroke="var(--omr-l)" stroke-width="2" stroke-dasharray="4 4"/>
+        <g fill="none" stroke="var(--omr)" stroke-width="2.6" stroke-linecap="round"><path d="M52.6 51.5a9.2 9.2 0 1 0 12.8 0"/><path d="M59 45.5v11"/></g>
+        <text x="59" y="123" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--omr-d)">전원 끄기</text>
+      </g>
+      <path d="M96 34c20-20 44-22 60-8" fill="none" stroke="var(--omr)" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>
+      <path d="M148 20l9 7-10 3" fill="none" stroke="var(--omr)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M150 58h96l-8 62h-80z" fill="var(--omr-t)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>
+      <g class="pm">
+        <rect x="34" y="12" width="50" height="90" rx="9" fill="#000"/>
+        <rect class="scr" x="39" y="21" width="40" height="72" rx="3"/>
+        <g class="pw" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><path d="M52.6 51.5a9.2 9.2 0 1 0 12.8 0"/><path d="M59 45.5v11"/></g>
+      </g>
+      <path d="M146 72h104l-10 48h-84z" fill="var(--omr)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>
+      <text x="198" y="102" fill="#fff" font-size="15" font-weight="900" text-anchor="middle">제출</text>
+    </svg>
+    <ul class="devs">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>휴대폰</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-swatch"/></svg>스마트시계</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-glass"/></svg>스마트안경</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-buds"/></svg>무선이어폰</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg>초소형 카메라·이어폰</li>
+    </ul>
+    <p class="zt">이 밖의 전자기기도 모두 내요. 낼 때는 반드시 전원을 꺼요.</p>
+  </div>
+</section>
+
+<!-- ============ OMR ============ -->
+<section class="sec" id="omr" aria-labelledby="h-omr">
+  <div class="sh"><h2 id="h-omr">OMR 카드 작성 요령</h2></div>
+
+  <ul class="tools scene">
+    <li style="--i:0"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg><b>쓰기</b><span>검은색 볼펜</span></li>
+    <li style="--i:1"><svg class="ic" aria-hidden="true"><use href="#i-csp"/></svg><b>마킹</b><span>컴퓨터용 사인펜</span></li>
+    <li style="--i:2"><svg class="ic" aria-hidden="true"><use href="#i-tape"/></svg><b>고치기</b><span>학교 수정테이프</span><small>1인당 1개</small></li>
+  </ul>
+
+  <div class="card scene">
+    <h3>객관식 답안</h3>
+    <div class="demo" id="demo">
+      <svg class="dm" viewBox="0 0 280 140" role="img" aria-label="OMR 카드 마킹 예시: 2번 문항을 잘못 마킹해 수정테이프로 덮고 다시 마킹한 모습"><rect x="1" y="1" width="278" height="138" rx="6" fill="#fff" stroke="var(--omr)" stroke-width="1.6"/><path d="M1 7a6 6 0 0 1 6-6h266a6 6 0 0 1 6 6v15H1z" fill="var(--omr)"/><g fill="#fff" font-size="11.5" font-weight="800" text-anchor="middle"><text x="22" y="15.5">문항</text><text x="150" y="15.5">답란</text></g><path d="M42 22V139" stroke="var(--omr)" stroke-width="1.4"/><path d="M1 61H279M1 99H279" stroke="var(--omr-l)" stroke-width="1"/><g fill="var(--omr)" font-size="14" font-weight="800" text-anchor="middle"><text x="22" y="47">1</text><text x="22" y="85">2</text><text x="22" y="123">3</text></g><g fill="#fff" stroke="var(--omr)" stroke-width="1.3"><ellipse cx="62" cy="42" rx="15" ry="9.5"/><ellipse cx="106" cy="42" rx="15" ry="9.5"/><ellipse cx="150" cy="42" rx="15" ry="9.5"/><ellipse cx="194" cy="42" rx="15" ry="9.5"/><ellipse cx="238" cy="42" rx="15" ry="9.5"/><ellipse cx="62" cy="80" rx="15" ry="9.5"/><ellipse cx="106" cy="80" rx="15" ry="9.5"/><ellipse cx="150" cy="80" rx="15" ry="9.5"/><ellipse cx="194" cy="80" rx="15" ry="9.5"/><ellipse cx="238" cy="80" rx="15" ry="9.5"/><ellipse cx="62" cy="118" rx="15" ry="9.5"/><ellipse cx="106" cy="118" rx="15" ry="9.5"/><ellipse cx="150" cy="118" rx="15" ry="9.5"/><ellipse cx="194" cy="118" rx="15" ry="9.5"/><ellipse cx="238" cy="118" rx="15" ry="9.5"/></g><g fill="var(--omr)" font-size="11" font-weight="700" text-anchor="middle"><text x="62" y="46">1</text><text x="106" y="46">2</text><text x="150" y="46">3</text><text x="194" y="46">4</text><text x="238" y="46">5</text><text x="62" y="84">1</text><text x="106" y="84">2</text><text x="150" y="84">3</text><text x="194" y="84">4</text><text x="238" y="84">5</text><text x="62" y="122">1</text><text x="106" y="122">2</text><text x="150" y="122">3</text><text x="194" y="122">4</text><text x="238" y="122">5</text></g><ellipse class="dk dk1" cx="150" cy="42" rx="13.8" ry="8.4" fill="#000"/><ellipse class="dk dk2" cx="106" cy="80" rx="13.8" ry="8.4" fill="#000"/><g class="tp"><rect x="84" y="67.5" width="44" height="27" rx="2" fill="#000" opacity=".07"/><rect x="83" y="66" width="44" height="27" rx="2" fill="#fff" stroke="#D9D4DF" stroke-width="1"/></g><ellipse class="dk dk3" cx="194" cy="80" rx="13.8" ry="8.4" fill="#000"/><ellipse class="dk dk4" cx="62" cy="118" rx="13.8" ry="8.4" fill="#000"/><g class="dt"><use href="#i-tape" x="-14" y="-30" width="34" height="34" class="ic-in"/></g><g class="dp"><g><g transform="rotate(28)"><path d="M0 0L-3.6-8.5H3.6z" fill="#000"/><rect x="-5.2" y="-48" width="10.4" height="40" rx="3" fill="#000"/><rect x="-4" y="-37" width="8" height="12" rx="1" fill="#fff"/></g></g></g></svg>
+      <ol class="cap">
+        <li class="c1"><span class="cn">1</span>컴퓨터용 사인펜으로 칸을 꽉 채워 마킹해요.</li>
+        <li class="c2"><span class="cn">2</span>잘못 마킹했으면 학교 수정테이프로 그 칸을 덮어요.</li>
+        <li class="c3"><span class="cn">3</span>맞는 칸에 다시 마킹해요.</li>
+      </ol>
+    </div>
+    <button type="button" class="replay" data-replay="demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>다시 보기</button>
+    <p class="nolab">이건 안 돼요</p>
+    <ul class="nos">
+      <li style="--i:0"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-sticker"/></svg><svg class="no" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" pathLength="1"/><path d="M9.2 9.2l29.6 29.6" pathLength="1"/></svg></span>스티커</li>
+      <li style="--i:1"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-liquid"/></svg><svg class="no" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" pathLength="1"/><path d="M9.2 9.2l29.6 29.6" pathLength="1"/></svg></span>수정액</li>
+      <li style="--i:2"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-dot"/></svg><svg class="no" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" pathLength="1"/><path d="M9.2 9.2l29.6 29.6" pathLength="1"/></svg></span>예비 마킹<small>미리 살짝 표시해 두기</small></li>
+    </ul>
+  </div>
+
+  <div class="card scene">
+    <h3>논술형 답안</h3>
+    <div class="sep" role="note">
+      <p class="sept"><span class="subj">수학</span><b>논술형 답안은 반드시 <span class="sepk">별도 답안지</span>에 써요.</b></p><p class="sepx">OMR 카드에는 쓰지 않아요.</p>
+      <svg class="sepv" viewBox="0 0 160 78" aria-hidden="true"><g><rect x="6" y="4" width="44" height="54" rx="4" fill="#fff" stroke="var(--omr)" stroke-width="2"/><path d="M6 14V8a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v6z" fill="var(--omr)"/><g fill="none" stroke="var(--omr-l)" stroke-width="1.4"><ellipse cx="17" cy="23" rx="4" ry="2.6"/><ellipse cx="28" cy="23" rx="4" ry="2.6"/><ellipse cx="39" cy="23" rx="4" ry="2.6"/><ellipse cx="17" cy="32" rx="4" ry="2.6"/><ellipse cx="28" cy="32" rx="4" ry="2.6"/><ellipse cx="39" cy="32" rx="4" ry="2.6"/><ellipse cx="17" cy="41" rx="4" ry="2.6"/><ellipse cx="28" cy="41" rx="4" ry="2.6"/><ellipse cx="39" cy="41" rx="4" ry="2.6"/><ellipse cx="17" cy="50" rx="4" ry="2.6"/><ellipse cx="28" cy="50" rx="4" ry="2.6"/><ellipse cx="39" cy="50" rx="4" ry="2.6"/></g></g><g fill="none" stroke="var(--omr)" stroke-width="4.2" stroke-linecap="round"><path class="dr" pathLength="1" style="--d:.4s" d="M13 12L43 52"/><path class="dr" pathLength="1" style="--d:.62s" d="M43 12L13 52"/></g><g fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="dr" pathLength="1" style="--d:.9s" d="M61 31H92"/><path class="dr" pathLength="1" style="--d:1.05s" d="M86 25l7 6-7 6"/></g><g class="sh2"><rect x="102" y="4" width="50" height="54" rx="3" fill="#fff" stroke="var(--ink)" stroke-width="2"/><g fill="none" stroke="var(--omr-l)" stroke-width="1.2"><path d="M109 18H145"/><path d="M109 28H145"/><path d="M109 38H145"/><path d="M109 48H145"/></g><g fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round"><path class="dr" pathLength="1" style="--d:1.5s" d="M109 16c3-4 5-4 7 0s4 4 7 0 5-4 7 0 4 3 6 0"/><path class="dr" pathLength="1" style="--d:1.8s" d="M109 26c3-4 5-4 7 0s4 4 7 0 5-4 7 0 4 3 6 0"/><path class="dr" pathLength="1" style="--d:2.1s" d="M109 36c3-4 5-4 7 0s4 4 7 0"/></g></g><g font-size="10.5" font-weight="800" text-anchor="middle"><text x="28" y="73" fill="var(--muted)">OMR 카드</text><text x="127" y="73" fill="var(--ink)">별도 답안지</text></g></svg>
+    </div>
+    <p class="zt">논술형 답안은 <strong>검은색 볼펜</strong>으로만 써요. 고칠 때는 고칠 부분에 볼펜으로 두 줄을 긋고 쓰거나, 학교 수정테이프로 고쳐요.</p>
+    <div class="essay" aria-label="두 줄을 그어 고친 예시: 자전을 지우고 공전으로 고쳤어요" role="img">
+      <p>지구가 태양 주위를 도는 것을</p>
+      <p><span class="fx"><span class="x">자전</span><span class="nw">공전</span></span>이라고 한다.</p>
+    </div>
+    <p class="nolab">이건 안 돼요</p>
+    <ul class="nos">
+      <li style="--i:0"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-sticker"/></svg><svg class="no" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" pathLength="1"/><path d="M9.2 9.2l29.6 29.6" pathLength="1"/></svg></span>스티커</li>
+      <li style="--i:1"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-liquid"/></svg><svg class="no" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" pathLength="1"/><path d="M9.2 9.2l29.6 29.6" pathLength="1"/></svg></span>수정액</li>
+      <li style="--i:2"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-color"/></svg><svg class="no" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" pathLength="1"/><path d="M9.2 9.2l29.6 29.6" pathLength="1"/></svg></span>색깔 볼펜</li>
+      <li style="--i:3"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg><svg class="no" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" pathLength="1"/><path d="M9.2 9.2l29.6 29.6" pathLength="1"/></svg></span>연필</li>
+      <li style="--i:4"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-sharp"/></svg><svg class="no" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" pathLength="1"/><path d="M9.2 9.2l29.6 29.6" pathLength="1"/></svg></span>샤프</li>
+    </ul>
+  </div>
+
+  <div class="stars scene">
+    <h3><span class="st" aria-hidden="true">★★★</span>꼭 기억해요</h3>
+    <ul>
+      <li style="--i:0"><mark>OMR 카드에 쓰는 건 검은색 볼펜, 마킹은 컴싸</mark></li>
+      <li style="--i:1"><mark>연필로 답안을 쓰면 안 돼요</mark></li>
+      <li style="--i:2"><mark>고칠 때는 학교 수정테이프로</mark></li>
+      <li style="--i:3"><mark>논술형은 학교 수정테이프로 고치거나, 두 줄 긋고 고쳐 써요</mark></li>
+    </ul>
+  </div>
+
+  <div class="card tapebox scene">
+    <h3><svg class="ic" aria-hidden="true"><use href="#i-tape"/></svg>학교 수정테이프 약속</h3>
+    <p class="one"><span class="onei" aria-hidden="true"><svg class="ic"><use href="#i-tape"/></svg><b class="onen">1</b></span><b>학교 수정테이프는 1인당 1개씩 나눠 줘요</b></p>
+    <ul class="dl">
+      <li>학교에서 나눠 준 것만 써요. <strong>개인 수정테이프는 절대 안 돼요.</strong></li>
+      <li>망가뜨리면 안 돼요. 여분이 없어서 <strong>추가로 받을 수 없어요.</strong></li>
+      <li>2교시 시험 답안지를 걷은 직후, 맨 뒷사람이 걷어서 반납해요.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 복장과 준비 ============ -->
+<section class="sec" id="wear" aria-labelledby="h-wear">
+  <div class="sh"><h2 id="h-wear">시험 날 복장과 준비</h2></div>
+
+  <div class="card wear scene">
+    <svg class="stk" viewBox="0 0 96 96" aria-hidden="true">
+      <use href="#i-collar" x="0" y="0" width="96" height="96" stroke="var(--ink)" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <g class="sk" style="--i:0"><circle cx="55" cy="42" r="6.4" fill="var(--hl)" stroke="var(--ink)" stroke-width="1.6"/></g>
+      <g class="sk" style="--i:1"><circle cx="55" cy="58" r="6.4" fill="var(--hl)" stroke="var(--ink)" stroke-width="1.6"/></g>
+      <g class="sk" style="--i:2"><circle cx="55" cy="74" r="6.4" fill="var(--hl)" stroke="var(--ink)" stroke-width="1.6"/></g>
+    </svg>
+    <div>
+      <h3>되도록 학교 체육복을 입어요</h3>
+      <p>옷깃이나 단추가 없는 학교 체육복이 좋아요. 단추나 고리가 있는 옷을 입었다면 감독 선생님이 주는 스티커를 붙이고 확인을 받아요.</p>
+    </div>
+  </div>
+
+  <div class="card scene">
+    <h3>장신구는 하지 않아요</h3>
+    <ul class="nos big">
+      <li style="--i:0"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-neck"/></svg><svg class="no" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" pathLength="1"/><path d="M9.2 9.2l29.6 29.6" pathLength="1"/></svg></span>목걸이</li>
+      <li style="--i:1"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-brace"/></svg><svg class="no" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" pathLength="1"/><path d="M9.2 9.2l29.6 29.6" pathLength="1"/></svg></span>팔찌</li>
+      <li style="--i:2"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-ring"/></svg><svg class="no" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" pathLength="1"/><path d="M9.2 9.2l29.6 29.6" pathLength="1"/></svg></span>반지</li>
+      <li style="--i:3"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg><svg class="no" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" pathLength="1"/><path d="M9.2 9.2l29.6 29.6" pathLength="1"/></svg></span>모자</li>
+    </ul>
+  </div>
+
+  <ul class="prep">
+    <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><p><b>전자기기는 되도록 가져오지 않아요</b>가져왔다면 반드시 내요.</p></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-csp"/></svg><p><b>시험에 꼭 필요한 필기도구만 챙겨요</b>흑색 연필, 샤프, 컴퓨터용 사인펜, 볼펜</p></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-glass"/></svg><p><b>복장과 소지품 확인에 협조해요</b>필요하면 안경을 벗어 점검을 받아요.</p></li>
+  </ul>
+
+  <div class="card late scene">
+    <h3>예비령이 울린 뒤에 도착했다면</h3>
+    <ol class="lf">
+      <li style="--i:0"><svg class="ic" aria-hidden="true"><use href="#i-office"/></svg><span>2층 교무실(고사본부)로 가요</span></li>
+      <li style="--i:1"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>전자기기를 내요</span></li>
+      <li style="--i:2"><svg class="ic" aria-hidden="true"><use href="#i-wand"/></svg><span>금속탐지기와 복장 점검을 받아요</span></li>
+      <li style="--i:3"><svg class="ic" aria-hidden="true"><use href="#i-door"/></svg><span>안내에 따라 교실에 들어가요</span></li>
+    </ol>
+  </div>
+
+  <div class="card scan scene">
+    <svg class="md" viewBox="0 0 170 130" aria-hidden="true">
+      <path d="M26 130v-24c0-19 16-33 36-33s36 14 36 33v24" fill="#fff" stroke="var(--ink)" stroke-width="2.2"/>
+      <circle cx="62" cy="40" r="18" fill="var(--omr-t)" stroke="var(--ink)" stroke-width="2.2"/>
+      <g class="wd">
+        <path class="wv" d="M86-9a13 13 0 0 0 0 18M79-14a20 20 0 0 0 0 28" fill="none" stroke="var(--omr)" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="92" y="-9" width="32" height="18" rx="8" fill="#D6D2DC" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="98" y="-4" width="20" height="8" rx="3" fill="#fff"/>
+        <rect x="124" y="-4.5" width="36" height="9" rx="4.5" fill="#000"/>
+      </g>
+    </svg>
+    <div>
+      <h3>금속탐지기 검사를 받아요</h3>
+      <ul class="dl">
+        <li>부정행위가 의심되는 학생</li>
+        <li>화장실에 다녀와 다시 들어오는 학생 (복도 감독 선생님이 검사)</li>
+        <li>늦게 온 학생 (고사본부에서 검사)</li>
+      </ul>
+      <p class="zt">감독 선생님이 검사를 하면 안내에 따라 협조해요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 부정행위 ============ -->
+<section class="sec" id="rule" aria-labelledby="h-rule">
+  <div class="sh dark"><h2 id="h-rule">부정행위는 이렇게 처리해요</h2></div>
+  <p class="rp">교실, 복도, 화장실, 운동장 등 <strong>학교 전체가 시험장</strong>이에요. 시험장에서 스마트기기를 내지 않고 허락 없이 가지고 있거나 착용하거나 사용한 것이 확인되면, 학교 「학업성적관리규정」과 학칙에 따라 아래와 같이 처리해요.</p>
+  <dl class="pen">
+    <div><dt>성적</dt><dd>부정행위 사실이 인정되면 관련된 학생 모두 <strong>0점</strong> 처리할 수 있어요.</dd></div>
+    <div><dt>징계</dt><dd>부정행위 사실이 인정되면 관련된 학생 모두 학생생활규정 선도 기준에 따라 학생생활교육위원회 결정으로 처리해요.</dd></div>
+  </dl>
+  <p class="rlab">이것도 부정행위예요</p>
+  <ul class="dl">
+    <li>본령이 울리기 전에 문제 풀기</li>
+    <li>정당한 이유 없이 금속탐지기 검사 거부하기</li>
+  </ul>
+</section>
+
+<!-- ============ 아침 체크 ============ -->
+<section class="sec" id="check" aria-labelledby="h-check">
+  <div class="sh"><h2 id="h-check">시험 날 아침 체크</h2></div>
+  <p class="lede">집에서 나오기 전에 하나씩 마킹해 봐요. 이 기기에 저장돼요.</p>
+  <div class="chkwrap" id="chkwrap">
+    <ul class="chk" id="chk">
+      <li><label><input type="checkbox" data-k="wear"><span class="bb" aria-hidden="true"></span><span class="tx"><b>학교 체육복 입기</b><small>옷깃이나 단추가 없는 옷이 좋아요</small></span></label></li>
+      <li><label><input type="checkbox" data-k="acc"><span class="bb" aria-hidden="true"></span><span class="tx"><b>목걸이, 팔찌, 반지, 모자 빼 두기</b></span></label></li>
+      <li><label><input type="checkbox" data-k="pen"><span class="bb" aria-hidden="true"></span><span class="tx"><b>필기도구 챙기기</b><small>컴퓨터용 사인펜, 검은색 볼펜, 흑색 연필이나 샤프</small></span></label></li>
+      <li><label><input type="checkbox" data-k="watch"><span class="bb" aria-hidden="true"></span><span class="tx"><b>시계는 아날로그시계나 수능시계로</b><small>스마트시계는 내야 해요</small></span></label></li>
+      <li><label><input type="checkbox" data-k="dev"><span class="bb" aria-hidden="true"></span><span class="tx"><b>전자기기는 되도록 두고 오기</b><small>가져가면 전원을 끄고 내요</small></span></label></li>
+      <li><label><input type="checkbox" data-k="water"><span class="bb" aria-hidden="true"></span><span class="tx"><b>물이 필요하면 투명 물병 챙기기</b></span></label></li>
+      <li><label><input type="checkbox" data-k="time"><span class="bb" aria-hidden="true"></span><span class="tx"><b>예비령 전에 교실 도착하기</b><small>늦으면 2층 교무실(고사본부)부터 들러요</small></span></label></li>
+    </ul>
+    <p class="prog"><span id="cnt">0</span> / 7 마킹</p>
+    <p class="stamp" id="stamp" aria-live="polite">준비 끝</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="end">
+  <p>시험 당일에는 감독 선생님 안내를 꼭 따라요.</p>
+  <p class="fine">보평중학교 지필평가 유의사항과 답안지 작성 요령을 학생용으로 정리한 안내예요.</p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var d = document;
+  var hasIO = 'IntersectionObserver' in window;
+
+  /* scenes: .in = has been seen (starts animations), .on = currently visible (pauses when off-screen) */
+  var scenes = [].slice.call(d.querySelectorAll('.scene'));
+  if (hasIO) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) e.target.classList.add('in', 'on');
+        else e.target.classList.remove('on');
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    scenes.forEach(function (s) { io.observe(s); });
+  } else {
+    scenes.forEach(function (s) { s.classList.add('in', 'on'); });
+  }
+  var hero = d.getElementById('top');
+  if (hero) hero.classList.add('in', 'on');
+
+  /* timeline: each step gets marked when it reaches the reading area */
+  var steps = [].slice.call(d.querySelectorAll('.step'));
+  if (hasIO) {
+    var sio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); sio.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -38% 0px', threshold: 0 });
+    steps.forEach(function (s) { sio.observe(s); });
+  } else {
+    steps.forEach(function (s) { s.classList.add('in'); });
+  }
+
+  /* sticky nav: highlight the section being read */
+  var links = [].slice.call(d.querySelectorAll('.nav a'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  if (hasIO) {
+    var nio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.remove('cur'); a.removeAttribute('aria-current'); });
+        var a = byId[e.target.id];
+        if (a) {
+          a.classList.add('cur');
+          a.setAttribute('aria-current', 'true');
+          var ul = a.parentNode.parentNode;
+          var l = a.offsetLeft - 12;
+          if (l < ul.scrollLeft || a.offsetLeft + a.offsetWidth > ul.scrollLeft + ul.clientWidth) {
+            ul.scrollTo({ left: l, behavior: 'smooth' });
+          }
+        }
+      });
+    }, { rootMargin: '-42% 0px -55% 0px', threshold: 0 });
+    Object.keys(byId).forEach(function (id) { var s = d.getElementById(id); if (s) nio.observe(s); });
+  }
+
+  /* bells ring again when tapped */
+  [].forEach.call(d.querySelectorAll('.bell'), function (b) {
+    b.addEventListener('click', function () {
+      b.classList.remove('ring');
+      void b.offsetWidth;
+      b.classList.add('ring');
+    });
+  });
+
+  /* replay the OMR demo: a fresh copy restarts every CSS animation */
+  [].forEach.call(d.querySelectorAll('[data-replay]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var t = d.getElementById(btn.getAttribute('data-replay'));
+      if (!t) return;
+      var n = t.cloneNode(true);
+      t.parentNode.replaceChild(n, t);
+    });
+  });
+
+  /* morning checklist, saved on this device */
+  var KEY = 'exam-guide-g1-v1';
+  var wrap = d.getElementById('chkwrap');
+  var boxes = [].slice.call(d.querySelectorAll('#chk input'));
+  var cnt = d.getElementById('cnt');
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  boxes.forEach(function (b) { b.checked = !!saved[b.getAttribute('data-k')]; });
+  function update(fromUser) {
+    var n = 0;
+    boxes.forEach(function (b) { if (b.checked) n++; });
+    cnt.textContent = n;
+    var done = n === boxes.length;
+    if (done && fromUser) { wrap.classList.remove('done'); void wrap.offsetWidth; }
+    wrap.classList.toggle('done', done);
+  }
+  boxes.forEach(function (b) {
+    b.addEventListener('change', function () {
+      saved[b.getAttribute('data-k')] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      update(true);
+    });
+  });
+  update(false);
+})();
+
+</script>
+</body>
+</html>
